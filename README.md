@@ -5,6 +5,25 @@ relevant context from a local vector index of the codebase, asks a local LLM
 (Ollama) to find bugs, security issues, performance problems, and style
 violations, then posts the findings back to GitHub as a single inline review.
 
+## 🎬 Watch the demo (1:17)
+
+[![Play the demo video](docs/images/demo.jpg)](https://akbarbashashaik2006-cmd.github.io/?demo=copilot)
+
+### A code reviewer that finds security problems before release
+
+Paste a pull request link. Fixed rules, a package check and an AI model on your own computer study every changed file,
+explain each problem and suggest a fix.
+
+- Found **5 of 5** planted bugs in the demo: a password in the code, SQL injection, command injection, unsafe file access and an old, risky package
+- The AI model runs locally with Ollama, so no cloud AI is needed
+- You can ask a question about any finding
+
+The video uses the Qwen2.5-Coder model. To use it too: `ollama pull qwen2.5-coder:7b`, then choose it in the web app.
+
+**[▶ Play the video](https://akbarbashashaik2006-cmd.github.io/?demo=copilot)** · *Narrated by an AI voice (ElevenLabs).*
+
+## How it runs
+
 Two entry points share one pipeline:
 
 - `review_pr.py` — CLI, point it at any PR URL, get a report in your terminal. Dry-run by default.
